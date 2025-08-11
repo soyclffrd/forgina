@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Gina!</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #fff5e1, #f6d6a7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .card-container {
+        position: relative;
+        transform: scale(0);
+        animation: popIn 1s ease-out forwards;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        border-radius: 20px;
+    }
+
+    .card-container img {
+        border-radius: 15px;
+        max-width: 90vw;
+        max-height: 80vh;
+        display: block;
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0); opacity: 0; }
+        60% { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+
+    /* Confetti styling */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        opacity: 0.7;
+        animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10px) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(720deg); }
+    }
+</style>
+</head>
+<body>
+
+<div class="card-container">
+    <img src="assets/image/greetings.png" alt="Birthday Card">
+</div>
+
+<script>
+    // Create confetti
+    const colors = ['#f54291', '#f5d142', '#42f554', '#42d4f5', '#f57c42', '#9b42f5'];
+    for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        document.body.appendChild(confetti);
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        confetti.style.opacity = Math.random();
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+    }
+</script>
+
+</body>
+</html>
